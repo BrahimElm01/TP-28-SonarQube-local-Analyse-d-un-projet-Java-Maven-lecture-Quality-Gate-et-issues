@@ -17,6 +17,7 @@
 ---
 
 ## Étape 1 — Démarrer SonarQube en local (Docker)
+<img width="1297" height="651" alt="9ef6ca50-d575-4e8b-bcca-19397b58e7d8" src="https://github.com/user-attachments/assets/fdae1a87-a2e8-48b9-b73a-8561ef04a4bb" />
 
 ### 1.1 Créer les volumes Docker (persistance)
 
@@ -90,10 +91,12 @@ docker logs sonarqube
 ---
 
 ## Étape 2 — Comprendre l'écran "Overview" et le Quality Gate
+<img width="1310" height="657" alt="84d2dc3b-d03c-4248-8a42-42d7c123ca45" src="https://github.com/user-attachments/assets/49ceb796-8e65-4dc9-abd0-c9efe59e70d1" />
 
 Après connexion, SonarQube affiche un tableau de bord où le **Quality Gate** indique si le projet respecte les critères minimaux (bugs, vulnérabilités, coverage, duplications… selon la configuration).
 
 ### 2.1 Exemple "Quality Gate Failed"
+<img width="957" height="445" alt="f57735d1-6cae-425a-953e-337553e9fbe7" src="https://github.com/user-attachments/assets/9a302a6a-a685-4b78-a6e5-e641193e3e2d" />
 
 Un Quality Gate peut échouer si, par exemple :
 - Il y a trop de bugs (ex: > 5 bugs)
@@ -102,6 +105,7 @@ Un Quality Gate peut échouer si, par exemple :
 - Trop de code smells
 
 ### 2.2 Exemple "Quality Gate Passed"
+<img width="961" height="444" alt="46fd8915-3756-455f-8ebe-1a5fce064e0f" src="https://github.com/user-attachments/assets/cbc728ba-0afc-40ac-bbf4-171da87ee611" />
 
 Quand toutes les conditions sont satisfaites, le projet est "Passed".
 
@@ -116,22 +120,27 @@ Le but n'est pas "zéro problème" immédiatement, mais de :
 ## Étape 3 — Créer un projet SonarQube (mode manuel / local)
 
 ### 3.1 Ouvrir "Projects"
+<img width="661" height="150" alt="7b734a7c-e718-474a-81e9-8f360604f5d2" src="https://github.com/user-attachments/assets/3af2b647-1fa6-40aa-ab96-a267d0d11675" />
 
 Dans la barre du haut → cliquer sur **"Projects"**.
 
 ### 3.2 Cliquer sur "Create Project"
+<img width="572" height="148" alt="8b50e0f8-9b4a-4f0c-af4f-5618e2e82ae8" src="https://github.com/user-attachments/assets/e69fca21-54f0-403c-823c-ed37fe97665f" />
 
 En haut à droite, généralement un bouton **"Create Project"** (ou "+").
 
 ### 3.3 Menu "Create Project" (choix Manually)
+<img width="649" height="154" alt="218a08a6-ec1c-4a55-99bf-a8436871e92a" src="https://github.com/user-attachments/assets/f7754f79-250f-4f15-b0fa-d5c99f06fc47" />
 
 Dans certains écrans, "Create Project" ouvre un menu déroulant avec plusieurs options (Manually / GitHub / GitLab / etc.).
 
 ### 3.4 Choisir "Manually" (projet local)
+<img width="649" height="154" alt="4f630c3c-38f6-4ae7-9e79-2f2f30092786" src="https://github.com/user-attachments/assets/612b78b6-4e4d-409e-bd0d-3c851b2cae41" />
 
 Si le code est sur la machine locale (pas sur GitHub/GitLab intégré à SonarQube), choisir **"Manually"**.
 
 ### 3.5 Renseigner "Project display name" et "Project key"
+<img width="1229" height="588" alt="e4b54764-3f09-4f6e-b96c-92951813f4f0" src="https://github.com/user-attachments/assets/faf0de30-802f-4e3c-bb50-046445746105" />
 
 - **Project display name** : nom lisible (ex : `Student_class`, `MyProject`, etc.)
 - **Project key** : identifiant unique (souvent identique au nom, mais peut être différent)
@@ -143,6 +152,7 @@ La `project key` est utilisée par la commande Maven (`-Dsonar.projectKey=...`).
 Éviter les espaces ; utiliser `_` ou `-`.
 
 Cliquer sur **"Set Up"** ou **"Continue"**.
+<img width="735" height="401" alt="cf59458c-51d2-4ec2-92fa-42a2e877bd4e" src="https://github.com/user-attachments/assets/070a2069-1486-49b8-bf27-e7d44a32512c" />
 
 ---
 
@@ -161,12 +171,14 @@ Choisir **"Locally"**.
 Le token sert d'authentification pour autoriser l'analyse.
 
 ### 5.1 Générer un "project token"
+<img width="1000" height="414" alt="5cc82880-235c-49da-9d99-716001ee037c" src="https://github.com/user-attachments/assets/5748cbd9-fed8-4f50-ad96-da7fda6c5cd4" />
 
 - **Token name** (ex : `Analyze "Student_class"`)
 - **Expiration** (ex : 30 days, ou No expiration pour les tests locaux)
 - Cliquer **"Generate"**
 
 ### 5.2 Récupérer le token généré
+<img width="903" height="355" alt="d1ca26cc-1063-4093-bf1a-a0377ad6b589" src="https://github.com/user-attachments/assets/4fbafb4b-e78e-41a1-b472-4c6f2e7fa79a" />
 
 **⚠️ IMPORTANT** : Copier et garder le token en lieu sûr. Il ne sera plus affiché après fermeture de la fenêtre.
 
@@ -227,6 +239,7 @@ cd /chemin/vers/votre/projet/java
 ```
 
 ### 6.4 Lancer la commande d'analyse
+<img width="934" height="353" alt="c34694e4-19e7-4035-b546-914be45086fa" src="https://github.com/user-attachments/assets/82b37f3f-e006-4336-a00f-a2f3b6604ece" />
 
 Ouvrir un terminal dans ce dossier puis exécuter la commande copiée.
 
